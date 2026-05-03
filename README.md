@@ -21,8 +21,7 @@ A simple eCommerce web app built with Flask.
 ## Setup
 
 ```bash
-git clone https://github.com/yourusername/sf-store.git
-cd sf-store
+git clone https://github.com/PauloDourado22/SF_Store.git
 
 python -m venv venv
 source venv/bin/activate
