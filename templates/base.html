@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SF Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="{{ url_for('store.home') }}">
+        <strong>SF Store</strong>
+    </a>
+
+    <div class="right">
+        <a href="{{ url_for('store.home') }}">Home</a>
+
+        <a href="{{ url_for('auth.login') }}">Login</a>
+        <a href="{{ url_for('auth.register') }}">Register</a>
+
+        <a href="{{ url_for('cart.cart') }}">
+            Cart ({{ cart_count }})
+        </a>
+
+        <!-- THEME TOGGLE -->
+        <label class="theme-toggle">
+            <input type="checkbox" id="theme-toggle">
+
+            <span class="slider">
+                <!-- Sun -->
+                <svg class="icon sun" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"/>
+                    <g stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="4"/>
+                        <line x1="12" y1="20" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/>
+                        <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="4" y2="12"/>
+                        <line x1="20" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/>
+                        <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
+                    </g>
+                </svg>
+
+                <!-- Moon -->
+                <svg class="icon moon" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3
+                            7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </span>
+        </label>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="app-layout">
+
+    <!-- SIDEBAR (ONLY WHEN ENABLED) -->
+    {% if show_sidebar %}
+    <aside class="sidebar">
+        <h3>Categories</h3>
+
+        <a href="{{ url_for('store.home') }}">All</a>
+
+        {% for category in categories %}
+            <a href="{{ url_for('store.category', category_id=category.id) }}">
+                {{ category.name }}
+            </a>
+        {% endfor %}
+    </aside>
+    {% endif %}
+
+    <!-- CONTENT -->
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+<!-- TOAST SCRIPT -->
+<script>
+function showToast(message) {
+    let toast = document.createElement("div");
+    toast.className = "toast";
+    toast.innerText = message;
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.classList.add("show"), 10);
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 300);
+    }, 2000);
+}
+</script>
+
+<!-- THEME SCRIPT -->
+<script>
+const toggle = document.getElementById("theme-toggle");
+
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+    toggle.checked = true;
+}
+
+toggle.addEventListener("change", () => {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+});
+</script>
+
+</body>
+</html>

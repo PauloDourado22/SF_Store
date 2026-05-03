@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="cart-wrapper">
+
+    <h2 class="cart-title">Your Cart</h2>
+
+    {% if products %}
+
+    <div class="cart-layout">
+
+        <!-- ITEMS -->
+        <div class="cart-items">
+
+            {% for product in products %}
+            <div class="cart-item">
+
+                <!-- IMAGE (optional but improves UX a lot) -->
+                <div class="cart-thumb">
+                    <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}">
+                </div>
+
+                <!-- INFO -->
+                <div class="cart-info">
+                    <h4>{{ product.name }}</h4>
+                    <p class="cart-subtext">
+                        {{ product.price / 100 }}€ each
+                    </p>
+
+                    <p class="cart-total-line">
+                        <strong>
+                            {{ product.quantity }} × {{ product.price / 100 }}€
+                            = {{ (product.quantity * product.price) / 100 }}€
+                        </strong>
+                    </p>
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="cart-actions">
+
+                    <a href="{{ url_for('cart.remove_item', product_id=product.id) }}"
+                       class="qty-btn">
+                        −
+                    </a>
+
+                    <span class="qty">{{ product.quantity }}</span>
+
+                    <a href="{{ url_for('cart.add_to_cart', product_id=product.id) }}"
+                       class="qty-btn">
+                        +
+                    </a>
+
+                    <a href="{{ url_for('cart.delete_item', product_id=product.id) }}"
+                       class="remove-btn">
+                        Remove
+                    </a>
+
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="summary-card">
+
+            <h3>Order Summary</h3>
+
+            <div class="summary-row">
+                <span>Items</span>
+                <span>{{ cart_count }}</span>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <span>{{ total / 100 }}€</span>
+            </div>
+
+            <form action="{{ url_for('payments.create_checkout_session') }}" method="POST">
+                <button class="btn-primary checkout-btn">
+                    Checkout
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-cart">
+
+    <div class="empty-cart-card">
+
+        <!-- ICON -->
+        <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M6 6h15l-1.5 9h-12L6 6z"/>
+                <path d="M6 6L5 3H2"/>
+                <circle cx="9" cy="20" r="1"/>
+                <circle cx="18" cy="20" r="1"/>
+            </svg>
+        </div>
+
+        <!-- TEXT -->
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven’t added anything yet.</p>
+
+        <!-- CTA -->
+        <a href="{{ url_for('store.home') }}">
+            <button class="btn-primary empty-btn">
+                Start Shopping
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

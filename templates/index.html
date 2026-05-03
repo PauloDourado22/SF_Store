@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="app-layout">
+
+    <!-- SIDEBAR (home only) -->
+    <aside class="sidebar">
+        <h3>Categories</h3>
+
+        <a href="{{ url_for('store.home') }}">All</a>
+
+        {% for category in categories %}
+            <a href="{{ url_for('store.category', category_id=category.id) }}">
+                {{ category.name }}
+            </a>
+        {% endfor %}
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="home-content">
+
+        <!-- HERO -->
+        <div class="hero">
+            <h1>SF Store</h1>
+            <p>A loja do Serra</p>
+
+            <a href="#products">
+                <button class="btn-primary">Shop Now</button>
+            </a>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="section" id="products">
+
+            <h2>Featured Products</h2>
+
+            <div class="grid">
+                {% for product in products %}
+                <div class="card">
+
+                    <!-- CLICKABLE PRODUCT PAGE -->
+                    <a href="{{ url_for('store.product_detail', product_id=product.id) }}">
+                        <img src="{{ url_for('static', filename='images/' ~ product.image) }}">
+                    </a>
+
+                    <h3>
+                        <a href="{{ url_for('store.product_detail', product_id=product.id) }}">
+                            {{ product.name }}
+                        </a>
+                    </h3>
+
+                    <p class="price">{{ product.price / 100 }}€</p>
+
+                    <!-- ADD TO CART ONLY -->
+                    <a href="{{ url_for('cart.add_to_cart', product_id=product.id) }}">
+                        <button class="btn-primary">Add to Cart</button>
+                    </a>
+
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

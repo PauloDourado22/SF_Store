@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-layout">
+
+    <div class="auth-visual">
+        <h1>Create account</h1>
+        <p>Join SF Store and start shopping today.</p>
+    </div>
+
+    <div class="auth-card">
+
+        <h2>Register</h2>
+
+        <form method="POST">
+
+            <div class="input-group">
+                <input type="text" name="username" required placeholder=" ">
+                <label>Username</label>
+            </div>
+
+            <div class="input-group">
+                <input type="email" name="email" required placeholder=" ">
+                <label>Email</label>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" required placeholder=" ">
+                <label>Password</label>
+            </div>
+
+            <button class="btn-primary full-width">Create Account</button>
+
+        </form>
+        <br>
+        <div class="auth-footer">
+            <p>Already have an account?
+                <a href="{{ url_for('auth.login') }}">Login</a>
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

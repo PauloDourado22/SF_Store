@@ -1,0 +1,539 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary-bg: #111;
+    --primary-text: #fff;
+    --bg: #f7f7f8;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: #e5e5e5;
+    --primary: #111;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* DARK MODE */
+body.dark {
+    --primary-bg: #f5f5f5;
+    --primary-text: #111;
+    --bg: #0f0f10;
+    --card: #1a1a1a;
+    --text: #f5f5f5;
+    --muted: #aaa;
+    --border: #2a2a2a;
+    --primary: #ffffff;
+}
+
+/* GLOBAL LAYOUT */
+.app-layout {
+    display: flex;
+    gap: 24px;
+    padding: 24px;
+    align-items: flex-start;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* HERO */
+.hero {
+    background: var(--card);
+    padding: 80px 20px;
+    text-align: center;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* BUTTONS */
+.btn-primary {
+    background: var(--primary-bg);
+    color: var(--primary-text);
+    border: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* PRICE */
+.price {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+/* SIDEBAR (FIXED) */
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+    height: fit-content;
+    position: sticky;
+    top: 80px;
+    z-index: 1;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px;
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+body.dark .sidebar a:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* CART LAYOUT */
+.cart-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.cart-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ========================= */
+/* CART UI UPGRADE (MERGED)  */
+/* ========================= */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    transition: 0.2s ease;
+}
+
+.cart-item:hover {
+    transform: translateY(-2px);
+}
+
+/* IMAGE */
+.cart-thumb img {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* INFO */
+.cart-info {
+    flex: 1;
+}
+
+.cart-subtext {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.cart-total-line {
+    margin-top: 6px;
+}
+
+/* ACTIONS */
+.cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* QUANTITY BUTTONS */
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.qty-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* QTY TEXT */
+.qty {
+    min-width: 20px;
+    text-align: center;
+}
+
+/* REMOVE */
+.remove-btn {
+    margin-left: 10px;
+    font-size: 13px;
+    color: #e54848;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.remove-btn:hover {
+    text-decoration: underline;
+}
+
+/* SUMMARY */
+.summary-card {
+    width: 280px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 16px;
+    position: sticky;
+    top: 100px;
+}
+
+/* AUTH */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.auth-card {
+    flex: 1;
+    max-width: 380px;
+    background: var(--card);
+    padding: 48px 42px;
+    border-radius: 16px;
+    width: 100%;
+    border: 1px solid var(--border);
+}
+
+.auth-card h2 {
+    margin-bottom: 28px;
+    font-size: 24px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 22px; /* increased spacing */
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px 12px; /* more vertical space */
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+}
+
+.input-group label {
+    top: 14px;
+}
+
+/* TOAST */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.3s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* THEME TOGGLE */
+.theme-toggle {
+    position: relative;
+    width: 60px;
+    height: 32px;
+}
+
+.theme-toggle input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: var(--card);
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 6px;
+    align-items: center;
+    border: 1px solid var(--border);
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 24px;
+    width: 24px;
+    left: 4px;
+    top: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.theme-toggle input:checked + .slider::before {
+    transform: translateX(28px);
+}
+
+/* PRODUCT PAGE FIX */
+.product-page {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+    align-items: flex-start;
+}
+
+.product-image {
+    flex: 0 0 420px;
+    max-width: 420px;
+}
+
+.product-image img {
+    width: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* EMPTY CART PREMIUM UI */
+.empty-cart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+
+.empty-cart-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 50px 40px;
+    text-align: center;
+    max-width: 420px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    animation: fadeIn 0.3s ease;
+}
+
+.empty-icon {
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.empty-cart-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.empty-cart-card p {
+    color: var(--muted);
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.empty-btn {
+    width: 100%;
+}
+
+/* GLOBAL IMAGE SAFETY */
+img {
+    max-width: 100%;
+}
+
+/* ========================= */
+/* AUTH UI UPGRADE (NEW)     */
+/* ========================= */
+
+/* AUTH LAYOUT */
+.auth-layout {
+    display: flex;
+    min-height: 80vh;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 40px;
+}
+
+/* LEFT VISUAL SIDE */
+.auth-visual {
+    flex: 1;
+    max-width: 420px;
+}
+
+.auth-visual h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.auth-visual p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* FORM CARD (reuses your existing auth-card) */
+.auth-card {
+    flex: 1;
+    max-width: 380px;
+}
+
+/* FULL WIDTH BUTTON */
+.full-width {
+    width: 100%;
+}
+
+/* FLOATING LABEL FIX */
+.input-group {
+    position: relative;
+}
+
+.input-group input {
+    padding: 14px 12px;
+}
+
+/* IMPORTANT: label animation */
+.input-group label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.2s ease;
+    pointer-events: none;
+    background: var(--card);
+    padding: 5px;
+}
+
+/* FLOAT UP EFFECT */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .auth-layout {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .auth-visual {
+        display: none;
+    }
+}

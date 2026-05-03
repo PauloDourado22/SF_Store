@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="product-page">
+
+    <!-- LEFT: IMAGE -->
+    <div class="product-image">
+        <img src="{{ url_for('static', filename='images/' ~ product.image) }}"
+             alt="{{ product.name }}">
+    </div>
+
+    <!-- RIGHT: INFO -->
+    <div class="product-info">
+
+        <h1>{{ product.name }}</h1>
+
+        <h2 class="price">
+            {{ product.price / 100 }}€
+        </h2>
+
+        <p>
+            {{ product.description }}
+        </p>
+
+        <div class="product-actions">
+            <a href="{{ url_for('cart.add_to_cart', product_id=product.id) }}">
+                <button class="btn-primary">Add to Cart</button>
+            </a>
+        </div>
+
+        <!-- INFO BOX -->
+        <div class="summary-card" style="margin-top:20px;">
+            <p>✔ Secure checkout</p>
+            <p>✔ Fast delivery</p>
+            <p>✔ Easy returns</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
